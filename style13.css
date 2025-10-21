@@ -1,0 +1,103 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+:root{
+      --teal: #3b8a96;        /* sahifa foniga yaqin rang */
+      --button: #c6cf2e;      /* tugma rangi (yoqimli sariq-yashil) */
+      --button-hover: #b7c126;
+}
+html,body{
+      height:100%;
+}
+body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--teal);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+}
+    /* Navbar styling */
+.site-navbar{
+      background: transparent; /* rasmda navbar fon rangi yo'qdek ko'rinadi */
+}
+.container{
+      display: flex;
+      justify-content: space-between;
+}
+ul{
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    align-items: center;
+}
+.navbar-brand{
+      font-family: 'Pacifico', 'Montserrat', sans-serif;
+      color: #fff !important;
+      font-weight:700;
+      letter-spacing:0.5px;
+      text-align: center;
+}
+.navbar-nav .nav-link{
+      color: #eaf1f2;           /* engil oq/nav rang */
+      font-size: 0.95rem;
+      padding-right: 1rem;
+}
+.navbar-nav .nav-link:hover{
+      color: #fff;
+      text-decoration: none;
+    }
+    /* Hero area (vertically centered) */
+.hero{
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      text-align:center;
+      padding-top: 70px; /* agar navbar fixed bo'lsa sarlavha tepaga yopishmasligi uchun */
+      padding-bottom: 30px;
+      box-sizing: border-box;
+}
+.hero .content{
+      max-width: 900px;
+      padding: 40px 15px;
+}
+.hero h1{
+      font-size: clamp(2.25rem, 5vw, 4rem); /* responsiv katta sarlavha */
+      margin-bottom: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.05);
+}
+.hero p.lead{
+      font-size: 1.05rem;
+      font-weight:600;
+      margin-bottom: 1.6rem;
+      color: rgba(255,255,255,0.95);
+      line-height:1.6;
+}
+.btn-cta{
+      background: var(--button);
+      border: none;
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-weight:700;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+}
+.btn-cta:hover{
+      background: var(--button-hover);
+      color:#fff;
+      text-decoration:none;
+}
+    /* agar navbar fixed bo'lsa, content tepaga yopishmasin */
+.fixed-top + .hero{
+      padding-top: 120px;
+}
+    /* kichik ekranlarda nav elementlari biroz torroq ko'rinsin */
+    @media (max-width:767px){
+.navbar-nav .nav-link{ padding-right: .5rem; padding-left:.5rem; }
+.hero p.lead{ font-size: .98rem; }
+}
